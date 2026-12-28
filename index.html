@@ -5,6 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>▰▰▰ [ FL0B0T | 📅 ] ▰▰▰</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  KC DAILY NEWS BRIEFING — TEMPLATE
+  Every token has the form NAME (trailing ## included).
+  Replace each whole token, including both ## ends. Values go in as-is, so
+  HTML-escape plain text first; *_CONTENT tokens and SYSLOG are the exceptions
+  noted below.
+
+  Token conventions
+    *_PCT          number with 2 decimals, no % sign (it is used in a CSS width too)
+    *_DAYS/WEEKS/MONTHS  formatted integers, e.g. 13,314
+    BBxx_MOVE_CLASS  up | dn | eq | new      BBxx_MOVE  ▲3 | ▼2 | — | NEW
+    BBxx_MOVE_LABEL  plain words for screen readers, e.g. "Up 3 spots"
+    GAS_TREND_CLASS  down (green ▼) | up (red ▲) | flat (grey —)
+    GAS_TREND_GLYPH  ▼ | ▲ | —     GAS_TREND_DELTA e.g. −$0.04
+    GAS_TREND_BASIS  "last week" | "yesterday"
+    WX_ALERT_CLASS   none | active   (active shows the alert in red)
+    WX_Dn_LABEL      short day name, e.g. SUN
+    KEYSTONE_CONTENT / QUOTES_CONTENT  raw HTML; suggested markup:
+      <div class="count"><span class="num">42</span><span class="unit">days</span></div><p>…</p>
+      <figure class="quote"><blockquote>…</blockquote><figcaption>— Name, context</figcaption></figure>
+    SYSLOG           full log text, HTML-escaped
+
+  Placeholders (202):
+  BB01_ARTIST
+  BB01_MOVE
+  BB01_MOVE_CLASS
+  BB01_MOVE_LABEL
+  BB01_TITLE
+  BB02_ARTIST
+  BB02_MOVE
+  BB02_MOVE_CLASS
+  BB02_MOVE_LABEL
+  BB02_TITLE
+  BB03_ARTIST
+  BB03_MOVE
+  BB03_MOVE_CLASS
+  BB03_MOVE_LABEL
+  BB03_TITLE
+  BB04_ARTIST
+  BB04_MOVE
+  BB04_MOVE_CLASS
+  BB04_MOVE_LABEL
+  BB04_TITLE
+  BB05_ARTIST
+  BB05_MOVE
+  BB05_MOVE_CLASS
+  BB05_MOVE_LABEL
+  BB05_TITLE
+  BB06_ARTIST
+  BB06_MOVE
+  BB06_MOVE_CLASS
+  BB06_MOVE_LABEL
+  BB06_TITLE
+  BB07_ARTIST
+  BB07_MOVE
+  BB07_MOVE_CLASS
+  BB07_MOVE_LABEL
+  BB07_TITLE
+  BB08_ARTIST
+  BB08_MOVE
+  BB08_MOVE_CLASS
+  BB08_MOVE_LABEL
+  BB08_TITLE
+  BB09_ARTIST
+  BB09_MOVE
+  BB09_MOVE_CLASS
+  BB09_MOVE_LABEL
+  BB09_TITLE
+  BB10_ARTIST
+  BB10_MOVE
+  BB10_MOVE_CLASS
+  BB10_MOVE_LABEL
+  BB10_TITLE
+  BB_CHART_WEEK
+  BB_SOURCE_NOTE
+  BLAZE_DAYS
+  BLAZE_MONTHS
+  BLAZE_PCT
+  BLAZE_WEEKS
+  CLOSING_LINE
+  CONGRESS_SUMMARY
+  COURTS_SUMMARY
+  CRYSTAL_DAYS
+  CRYSTAL_MONTHS
+  CRYSTAL_PCT
+  CRYSTAL_WEEKS
+  CSPAN1_TITLE
+  CSPAN1_URL
+  CSPAN2_TITLE
+  CSPAN2_URL
+  CSPAN3_TITLE
+  CSPAN3_URL
+  DATE_ISO
+  DATE_LONG
+  DAYS_IN_YEAR
+  DAY_OF_YEAR
+  FAMILY_VERIFICATION_NOTE
+  GAS_FILL_14
+  GAS_NARRATIVE
+  GAS_PRICE
+  GAS_PRIOR_PRICE
+  GAS_SOURCE_LINK_TEXT
+  GAS_SOURCE_NOTE
+  GAS_SOURCE_URL
+  GAS_STATE_AVG
+  GAS_TREND_BASIS
+  GAS_TREND_CLASS
+  GAS_TREND_DELTA
+  GAS_TREND_GLYPH
+  GAS_TREND_LABEL
+  GAS_US_AVG
+  HORO_BLAZE
+  HORO_CLASH
+  HORO_CRYSTAL
+  HORO_EXTRA
+  HORO_JACKSON
+  HORO_JACOB_JOSETTE
+  HORO_JAYDEN
+  HORO_JERROD
+  HORO_JOSHUA
+  HORO_JULIANNA
+  HORO_SOURCE_NOTE
+  HORO_STEPHANIE
+  HORO_SYMMETRY
+  JACKSON_DAYS
+  JACKSON_MONTHS
+  JACKSON_PCT
+  JACKSON_WEEKS
+  JACOB_DAYS
+  JACOB_MONTHS
+  JACOB_PCT
+  JACOB_WEEKS
+  JAYDEN_DAYS
+  JAYDEN_MONTHS
+  JAYDEN_PCT
+  JAYDEN_WEEKS
+  JERROD_DAYS
+  JERROD_MONTHS
+  JERROD_PCT
+  JERROD_WEEKS
+  JOSETTE_DAYS
+  JOSETTE_MONTHS
+  JOSETTE_PCT
+  JOSETTE_WEEKS
+  JOSHUA_DAYS
+  JOSHUA_MONTHS
+  JOSHUA_PCT
+  JOSHUA_WEEKS
+  JULIANNA_DAYS
+  JULIANNA_MONTHS
+  JULIANNA_PCT
+  JULIANNA_WEEKS
+  JULIAN_DAY
+  KEYSTONE_CONTENT
+  KEYSTONE_KICKER
+  LOCAL1_DATE
+  LOCAL1_HEADLINE
+  LOCAL1_SOURCE
+  LOCAL1_SUMMARY
+  LOCAL1_URL
+  LOCAL2_DATE
+  LOCAL2_HEADLINE
+  LOCAL2_SOURCE
+  LOCAL2_SUMMARY
+  LOCAL2_URL
+  LOCAL3_DATE
+  LOCAL3_HEADLINE
+  LOCAL3_SOURCE
+  LOCAL3_SUMMARY
+  LOCAL3_URL
+  NATIONAL_KICKER
+  NATIONAL_SOURCES
+  OTD_BODY
+  OTD_DATE
+  OTD_LINK_TEXT
+  OTD_TITLE
+  OTD_URL
+  QUOTES_CONTENT
+  QUOTES_KICKER
+  ROMAN_DATE
+  RUN_HEALTH
+  STEPHANIE_DAYS
+  STEPHANIE_MONTHS
+  STEPHANIE_PCT
+  STEPHANIE_WEEKS
+  SYSLOG
+  TASKS_COMPLETED
+  UTC_TIME
+  WX_ALERTS
+  WX_ALERT_CLASS
+  WX_D1_HIGH
+  WX_D1_LABEL
+  WX_D1_LOW
+  WX_D1_PRECIP
+  WX_D2_HIGH
+  WX_D2_LABEL
+  WX_D2_LOW
+  WX_D2_PRECIP
+  WX_D3_HIGH
+  WX_D3_LABEL
+  WX_D3_LOW
+  WX_D3_PRECIP
+  WX_D4_HIGH
+  WX_D4_LABEL
+  WX_D4_LOW
+  WX_D4_PRECIP
+  WX_D5_HIGH
+  WX_D5_LABEL
+  WX_D5_LOW
+  WX_D5_PRECIP
+  WX_D6_HIGH
+  WX_D6_LABEL
+  WX_D6_LOW
+  WX_D6_PRECIP
+  WX_D7_HIGH
+  WX_D7_LABEL
+  WX_D7_LOW
+  WX_D7_PRECIP
+  WX_NARRATIVE
+  WX_NOW_COND
+  WX_NOW_TEMP
+  WX_SOURCE_NOTE
+  WX_TODAY_HIGH
+  WX_TODAY_LOW
+  WX_TODAY_PRECIP
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=PT+Mono&display=swap">
@@ -144,12 +370,12 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
 <div class="wrap">
 <header class="top">
   <div class="eyebrow">KC Daily News Briefing · 66106</div>
-  <h1>Sunday, December 27, 2026</h1>
+  <h1>Monday, December 28, 2026</h1>
   <div class="datebar">
-    <span>UTC <b>10:31</b></span>
-    <span>Julian Day <b>2461401.94</b></span>
-    <span>Day <b>361</b> of 365</span>
-    <span>Roman <b>XXVII · XII · MMXXVI</b></span>
+    <span>UTC <b>10:25</b></span>
+    <span>Julian Day <b>2461402.93</b></span>
+    <span>Day <b>362</b> of 365</span>
+    <span>Roman <b>XXVIII · XII · MMXXVI</b></span>
   </div>
 </header>
 
@@ -159,16 +385,16 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
   <div class="tbl"><table>
     <thead><tr><th>Name</th><th>Born</th><th>% Lived</th><th>Sign</th><th>Months</th><th>Weeks</th><th>Days</th></tr></thead>
     <tbody>
-        <tr><td class="name">Jerrod</td><td>May 13, 1990</td><td>45.78%<span class="bar"><i style="width:45.78%"></i></span></td><td>Taurus</td><td>439</td><td>1,911</td><td>13,377</td></tr>
-        <tr><td class="name">Jacob</td><td>February 7, 1994</td><td>41.11%<span class="bar"><i style="width:41.11%"></i></span></td><td>Aquarius</td><td>394</td><td>1,715</td><td>12,011</td></tr>
-        <tr><td class="name">Joshua</td><td>April 4, 2005</td><td>27.16%<span class="bar"><i style="width:27.16%"></i></span></td><td>Aries</td><td>260</td><td>1,133</td><td>7,937</td></tr>
-        <tr><td class="name">Crystal</td><td>September 15, 1989</td><td>46.60%<span class="bar"><i style="width:46.60%"></i></span></td><td>Virgo</td><td>447</td><td>1,945</td><td>13,617</td></tr>
-        <tr><td class="name">Jayden</td><td>June 19, 2015</td><td>14.40%<span class="bar"><i style="width:14.40%"></i></span></td><td>Gemini</td><td>138</td><td>601</td><td>4,209</td></tr>
-        <tr><td class="name">Jackson</td><td>December 8, 2023</td><td>3.82%<span class="bar"><i style="width:3.82%"></i></span></td><td>Sagittarius</td><td>36</td><td>159</td><td>1,115</td></tr>
-        <tr><td class="name">Julianna</td><td>October 3, 2025</td><td>1.54%<span class="bar"><i style="width:1.54%"></i></span></td><td>Libra</td><td>14</td><td>64</td><td>450</td></tr>
-        <tr><td class="name">Josette</td><td>January 23, 2026</td><td>1.16%<span class="bar"><i style="width:1.16%"></i></span></td><td>Aquarius</td><td>11</td><td>48</td><td>338</td></tr>
-        <tr><td class="name">Stephanie</td><td>August 9, 1969</td><td>71.73%<span class="bar"><i style="width:71.73%"></i></span></td><td>Leo</td><td>688</td><td>2,994</td><td>20,959</td></tr>
-        <tr><td class="name">Blaze (dog)</td><td>December 25, 2017</td><td>78.79%<span class="bar"><i style="width:78.79%"></i></span></td><td>Capricorn</td><td>756</td><td>3,283</td><td>23,023</td></tr>
+        <tr><td class="name">Jerrod</td><td>May 13, 1990</td><td>45.78%<span class="bar"><i style="width:45.78%"></i></span></td><td>Taurus</td><td>439</td><td>1,911</td><td>13,378</td></tr>
+        <tr><td class="name">Jacob</td><td>February 7, 1994</td><td>41.11%<span class="bar"><i style="width:41.11%"></i></span></td><td>Aquarius</td><td>394</td><td>1,716</td><td>12,012</td></tr>
+        <tr><td class="name">Joshua</td><td>April 4, 2005</td><td>27.17%<span class="bar"><i style="width:27.17%"></i></span></td><td>Aries</td><td>260</td><td>1,134</td><td>7,938</td></tr>
+        <tr><td class="name">Crystal</td><td>September 15, 1989</td><td>46.61%<span class="bar"><i style="width:46.61%"></i></span></td><td>Virgo</td><td>447</td><td>1,945</td><td>13,618</td></tr>
+        <tr><td class="name">Jayden</td><td>June 19, 2015</td><td>14.41%<span class="bar"><i style="width:14.41%"></i></span></td><td>Gemini</td><td>138</td><td>601</td><td>4,210</td></tr>
+        <tr><td class="name">Jackson</td><td>December 8, 2023</td><td>3.82%<span class="bar"><i style="width:3.82%"></i></span></td><td>Sagittarius</td><td>36</td><td>159</td><td>1,116</td></tr>
+        <tr><td class="name">Julianna</td><td>October 3, 2025</td><td>1.54%<span class="bar"><i style="width:1.54%"></i></span></td><td>Libra</td><td>14</td><td>64</td><td>451</td></tr>
+        <tr><td class="name">Josette</td><td>January 23, 2026</td><td>1.16%<span class="bar"><i style="width:1.16%"></i></span></td><td>Aquarius</td><td>11</td><td>48</td><td>339</td></tr>
+        <tr><td class="name">Stephanie</td><td>August 9, 1969</td><td>71.73%<span class="bar"><i style="width:71.73%"></i></span></td><td>Leo</td><td>688</td><td>2,994</td><td>20,960</td></tr>
+        <tr><td class="name">Blaze (dog)</td><td>December 25, 2017</td><td>78.82%<span class="bar"><i style="width:78.82%"></i></span></td><td>Capricorn</td><td>756</td><td>3,290</td><td>23,030</td></tr>
     </tbody>
   </table></div>
   <p class="src">Anchor verified (2026-07-10 Jerrod = 45.20% / 13,207 days / 1,886 weeks / 433 months — exact match). Blaze uses the x7 dog multiplier across days, weeks, months, and % lived. Spec roster members Kelly, Ed, and Terry were also computed and logged.</p>
@@ -178,31 +404,31 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></div>
   <div><h2 id="h-keystone">Keystone Countdown</h2><div class="kicker">Josette and Terry celebrate Jan 23 · home anniversary and wedding in early March</div></div></div>
   <div class="keystone">
-    <div><div class="count"><span class="num">27</span><span class="unit">days</span></div><p><b>Josette&#x27;s 1st Birthday</b><br>Saturday, January 23, 2027</p></div><div><div class="count"><span class="num">27</span><span class="unit">days</span></div><p><b>Terry&#x27;s 67th Birthday</b><br>Saturday, January 23, 2027</p></div><div><div class="count"><span class="num">66</span><span class="unit">days</span></div><p><b>5-Yr Home Ownership</b><br>Wednesday, March 3, 2027</p></div><div><div class="count"><span class="num">68</span><span class="unit">days</span></div><p><b>Jacob &amp; Kelly Wedding</b><br>Friday, March 5, 2027</p></div>
+    <div><div class="count"><span class="num">26</span><span class="unit">days</span></div><p><b>Josette's 1st Birthday</b><br>Saturday, January 23, 2027</p></div><div><div class="count"><span class="num">26</span><span class="unit">days</span></div><p><b>Terry's 67th Birthday</b><br>Saturday, January 23, 2027</p></div><div><div class="count"><span class="num">65</span><span class="unit">days</span></div><p><b>5-Yr Home Ownership</b><br>Wednesday, March 3, 2027</p></div><div><div class="count"><span class="num">67</span><span class="unit">days</span></div><p><b>Jacob &amp; Kelly Wedding</b><br>Friday, March 5, 2027</p></div>
   </div>
 </section>
 
 <section aria-labelledby="h-fantasy">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-30 12 12)"/><path d="M9.5 10.5l5 3M11 9.5l-1.5 2.5M14.5 12l-1.5 2.5"/></svg></div>
   <div><h2 id="h-fantasy">Fantasy Football &mdash; The Tailgate Tiffs</h2><div class="kicker">ESPN League #661620427 &middot; 2026 Standings (Scoring Period 16)</div></div></div>
-  <p><b>Top Dog Praise &mdash; End Zone Party II (#1 seed, 9-3, W4):</b> Bow down to the league&#x27;s gold standard. End Zone Party II sits atop The Tailgate Tiffs at 9-3 with a league-best 1,611.9 points scored, a stingy 1,230.0 points allowed, and a blistering four-game winning streak. While everyone else was scrambling on waivers, they turned the regular season into a victory lap.</p>
-  <p><b>Basement Roast &mdash; Hairless Twigs (#7 seed, 2-10, L4):</b> Dead last at 2-10 and riding a four-game losing skid, Hairless Twigs couldn&#x27;t buy a win if ESPN put them on clearance. They put up 1,054.8 points &mdash; somehow more than 6th-place lil mega knights (948.8) &mdash; and still managed to finish in the cellar. Even the consolation bracket asked to be left out of the group chat.</p>
+  <p><b>Top Dog Praise &mdash; End Zone Party II (#1 seed, 9-3, W4):</b> Give End Zone Party II the crown and get out of the way. The #1 seed is 9-3, riding a four-game winning streak, and leads The Tailgate Tiffs with 1,611.9 points scored while allowing a league-low 1,230.0. That is not a hot streak. That is a team treating the standings like a reserved seat.</p>
+  <p><b>Basement Roast &mdash; Hairless Twigs (#7 seed, 2-10, L4):</b> Hairless Twigs are last at 2-10 and have dropped four straight, which is less a slump than a lifestyle. They scored 1,054.8 points, more than sixth-place lil mega knights (948.8), and still finished under them. The cellar did not just open. It sent a welcome basket.</p>
   <div class="tbl"><table><thead><tr><th>Seed</th><th>Team</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody><tr><td>1</td><td>End Zone Party II</td><td>9-3</td><td>1,611.9</td><td>1,230.0</td></tr><tr><td>2</td><td>LOS VATOS</td><td>9-3</td><td>1,603.7</td><td>1,281.0</td></tr><tr><td>3</td><td>Sunday Sass Kiss My</td><td>8-4</td><td>1,468.3</td><td>1,383.3</td></tr><tr><td>4</td><td>Unky J</td><td>7-5</td><td>1,530.5</td><td>1,321.5</td></tr><tr><td>5</td><td>The Stoppable Force</td><td>4-8</td><td>1,071.3</td><td>1,355.0</td></tr><tr><td>6</td><td>lil mega knights</td><td>3-9</td><td>948.8</td><td>1,405.5</td></tr><tr><td>7</td><td>Hairless Twigs</td><td>2-10</td><td>1,054.8</td><td>1,313.1</td></tr></tbody></table></div>
-  <p class="src">Source: ESPN Fantasy API (public league read, season 2026), fetched Dec 27, 2026 (standingsUpdateDate 2026-12-27T08:43:09.852Z). <a href="https://fantasy.espn.com/football/league/standings?leagueId=661620427">ESPN standings page</a></p>
+  <p class="src">Source: ESPN Fantasy API (public league read, season 2026), fetched Dec 28, 2026 (standingsUpdateDate 2026-12-28T08:23:58.903Z). <a href="https://fantasy.espn.com/football/league/standings?leagueId=661620427">ESPN standings page</a></p>
 </section>
 
 <section aria-labelledby="h-otd">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-  <div><h2 id="h-otd">On This Day</h2><div class="kicker">December 27, 1932</div></div></div>
-  <p><b>Radio City Music Hall opens in NYC</b> On December 27, 1932, New York City&#x27;s Radio City Music Hall opened inside Rockefeller Center with the largest indoor theater auditorium in the world at the time. Built during the depths of the Great Depression, the Art Deco landmark quickly became an icon of American stage entertainment and home to the Rockettes.</p>
-  <p class="src"><a href="https://en.wikipedia.org/wiki/Radio_City_Music_Hall">Read more: Radio City Music Hall (Wikipedia)</a></p>
+  <div><h2 id="h-otd">On This Day</h2><div class="kicker">December 28, 1973</div></div></div>
+  <p><b>Endangered Species Act signed into law.</b> On December 28, 1973, President Richard Nixon signed the Endangered Species Act, giving the federal government broad authority to protect species at risk of extinction and the habitats they depend on. The law remains a cornerstone of U.S. wildlife conservation.</p>
+  <p class="src"><a href="https://en.wikipedia.org/wiki/Endangered_Species_Act_of_1973">Read more: Endangered Species Act of 1973 (Wikipedia)</a></p>
 </section>
 
 <section aria-labelledby="h-quotes">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17c-1-1-1.5-2.3-1.5-3.8C3.5 10 5.6 7.5 9 6.5l.5 1.2C7.7 8.6 7 9.8 7 11h2.5v6zM14.5 17c-1-1-1.5-2.3-1.5-3.8 0-3.2 2.1-5.7 5.5-6.7l.5 1.2c-1.8.9-2.5 2.1-2.5 3.3h2.5v6z"/></svg></div>
-  <div><h2 id="h-quotes">Hero Quotes</h2><div class="kicker">Today&#x27;s draw: Rick Sanchez and Captain Jack Sparrow</div></div></div>
+  <div><h2 id="h-quotes">Hero Quotes</h2><div class="kicker">Today&#x27;s draw: Donald Trump and Captain Jack Sparrow</div></div></div>
   <div class="quotes">
-    <figure class="quote"><blockquote>&ldquo;Uncertainty is inherently unsustainable. Eventually, everything either is or isn&#x27;t. And we&#x27;ve got about four hours to be &quot;is.&quot;&rdquo;</blockquote><figcaption>&mdash; Rick Sanchez. From &ldquo;A Rickle in Time,&rdquo; <i>Rick and Morty</i> season 2, episode 1 (2015), via Wikiquote. <a href="https://en.wikiquote.org/wiki/Rick_and_Morty_(season_2)">Source</a></figcaption></figure><figure class="quote"><blockquote>&ldquo;Me, I&#x27;m dishonest. And a dishonest man you can always trust to be dishonest. I mean honestly, it&#x27;s the honest ones you have to watch out for. Because you can never predict when they&#x27;re going to do something incredibly... stupid.&rdquo;</blockquote><figcaption>&mdash; Captain Jack Sparrow. From <i>Pirates of the Caribbean: The Curse of the Black Pearl</i> (2003), via Wikiquote. <a href="https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl">Source</a></figcaption></figure>
+    <figure class="quote"><blockquote>&ldquo;I don't do it for the money. I've got enough, much more than I'll ever need. I do it to do it. Deals are my art form.&rdquo;</blockquote><figcaption>&mdash; Donald Trump. From <i>Trump: The Art of the Deal</i> (1987), via Wikiquote. <a href="https://en.wikiquote.org/wiki/Donald_Trump">Source</a></figcaption></figure><figure class="quote"><blockquote>&ldquo;Gentlemen, my lady, you'll always remember this as the day that you almost caught Captain Jack Sparrow!&rdquo;</blockquote><figcaption>&mdash; Captain Jack Sparrow. From <i>Pirates of the Caribbean: The Curse of the Black Pearl</i> (2003), via Wikiquote. <a href="https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl">Source</a></figcaption></figure>
   </div>
 </section>
 
@@ -210,22 +436,22 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><path d="M9 2v1.5M2 9h1.5M4 4l1 1M14 4l-1 1M8 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.6A2.7 2.7 0 0 0 8 20z"/></svg></div>
   <div><h2 id="h-wx">Kansas City Weather</h2><div class="kicker">66106 · Kansas City, KS</div></div></div>
   <div class="stats">
-    <div class="stat"><span class="k">Today's high</span><span class="v warm">48°F</span></div>
-    <div class="stat"><span class="k">Tonight's low</span><span class="v">34°F</span></div>
-    <div class="stat"><span class="k">Chance of rain</span><span class="v">0%</span></div>
-    <div class="stat"><span class="k">Right now</span><span class="v">34° clear</span></div>
+    <div class="stat"><span class="k">Today's high</span><span class="v warm">44°F</span></div>
+    <div class="stat"><span class="k">Tonight's low</span><span class="v">28°F</span></div>
+    <div class="stat"><span class="k">Chance of rain</span><span class="v">31%</span></div>
+    <div class="stat"><span class="k">Right now</span><span class="v">35° clear</span></div>
   </div>
-  <p>A crisp, clear Sunday morning in 66106: it is 34°F (wind chill 31°F) at the downtown airport with a light northwest breeze around 3 mph. Sunshine pushes today&#x27;s high to 48°F with zero rain chance before clouds move in tonight near 34°F. Dry, mild weather holds all week through New Year&#x27;s Day (56°F) before warming to 60°F with a 25% chance of light rain on Saturday.</p>
-  <div class="alert none"><b>Alerts:</b> No active watches, warnings, or advisories for 66106 (Wyandotte County) as of Sunday morning, Dec 27.</div>
+  <p>A clear Monday morning in 66106: it is 35°F (wind chill 31°F) at the downtown airport with an east wind around 5 mph. Clouds and a chance of light rain arrive later, with a high near 44°F and a 31% precipitation chance, then a Monday night low around 28°F and patchy fog. Dry, milder days follow through New Year&#x27;s Day (53°F) before rain chances climb Saturday (15% by day, 65% Saturday night) and Sunday brings light rain with an 83% chance.</p>
+  <div class="alert none"><b>Alerts:</b> No active watches, warnings, or advisories for 66106 (Wyandotte County) as of Monday morning, Dec 28.</div>
   <div class="tbl wxw"><table class="wx" aria-label="Seven-day outlook">
-    <thead><tr><th scope="col" class="rowh">7-day outlook</th><th scope="col">SUN</th><th scope="col">MON</th><th scope="col">TUE</th><th scope="col">WED</th><th scope="col">THU</th><th scope="col">FRI</th><th scope="col">SAT</th></tr></thead>
+    <thead><tr><th scope="col" class="rowh">7-day outlook</th><th scope="col">MON</th><th scope="col">TUE</th><th scope="col">WED</th><th scope="col">THU</th><th scope="col">FRI</th><th scope="col">SAT</th><th scope="col">SUN</th></tr></thead>
     <tbody>
-      <tr><th scope="row" class="rowh"><span class="sw sw-hi"></span>High <small>°F</small></th><td class="hi">48°</td><td class="hi">47°</td><td class="hi">48°</td><td class="hi">51°</td><td class="hi">53°</td><td class="hi">56°</td><td class="hi">60°</td></tr>
-      <tr><th scope="row" class="rowh"><span class="sw sw-lo"></span>Low <small>°F</small></th><td class="lo">34°</td><td class="lo">28°</td><td class="lo">34°</td><td class="lo">34°</td><td class="lo">38°</td><td class="lo">45°</td><td class="lo">48°</td></tr>
-      <tr><th scope="row" class="rowh"><span class="sw sw-pc"></span>Rain chance <small>%</small></th><td class="pc">0%</td><td class="pc">1%</td><td class="pc">0%</td><td class="pc">1%</td><td class="pc">0%</td><td class="pc">6%</td><td class="pc">25%</td></tr>
+      <tr><th scope="row" class="rowh"><span class="sw sw-hi"></span>High <small>°F</small></th><td class="hi">44°</td><td class="hi">47°</td><td class="hi">51°</td><td class="hi">54°</td><td class="hi">53°</td><td class="hi">57°</td><td class="hi">54°</td></tr>
+      <tr><th scope="row" class="rowh"><span class="sw sw-lo"></span>Low <small>°F</small></th><td class="lo">28°</td><td class="lo">31°</td><td class="lo">36°</td><td class="lo">36°</td><td class="lo">38°</td><td class="lo">46°</td><td class="lo">41°</td></tr>
+      <tr><th scope="row" class="rowh"><span class="sw sw-pc"></span>Rain chance <small>%</small></th><td class="pc">31%</td><td class="pc">0%</td><td class="pc">0%</td><td class="pc">0%</td><td class="pc">0%</td><td class="pc">15%</td><td class="pc">83%</td></tr>
     </tbody>
   </table></div>
-  <p class="src">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=39.0764&amp;lon=-94.6778">National Weather Service</a> (api.weather.gov, forecast updated 1:26 AM CST Dec 27; KMKC obs at 3:05 AM CST; Sat Jan 2 night low from NWS gridpoints; 0 active alerts).</p>
+  <p class="src">Source: <a href="https://forecast.weather.gov/MapClick.php?lat=39.0764&amp;lon=-94.6778">National Weather Service</a> (api.weather.gov, forecast updated 3:01 AM CST Dec 28; KMKC obs at 3:54 AM CST; Sun Jan 3 night low from NWS gridpoints; 0 active alerts).</p>
 </section>
 
 <section aria-labelledby="h-gas">
@@ -233,67 +459,68 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
   <div><h2 id="h-gas">Gas Prices</h2><div class="kicker">Regular unleaded · KC metro, Kansas side</div></div></div>
   <div class="stats">
     <div class="stat"><span class="k">Per gallon</span>
-      <span class="v-row"><span class="v warm">$3.01</span><span class="trend down" title="Down 6 cents from last week">▼</span></span>
-      <span class="delta down">−$0.06 vs last week ($3.06)</span>
+      <span class="v-row"><span class="v warm">$3.00</span><span class="trend down" title="Down 5 cents from last week">▼</span></span>
+      <span class="delta down">−$0.05 vs last week ($3.05)</span>
     </div>
-    <div class="stat"><span class="k">14-gal fill-up</span><span class="v">$42.07</span></div>
+    <div class="stat"><span class="k">14-gal fill-up</span><span class="v">$41.94</span></div>
     <div class="stat"><span class="k">Kansas avg</span><span class="v">$2.93</span></div>
-    <div class="stat"><span class="k">U.S. avg</span><span class="v">$3.34</span></div>
+    <div class="stat"><span class="k">U.S. avg</span><span class="v">$3.33</span></div>
   </div>
-  <p>Regular unleaded on the Kansas side of the KC metro averages $3.0053 per gallon on Sunday, down a penny from $3.0151 yesterday and 5.8 cents below last week&#x27;s $3.0632. A 14-gallon fill-up runs $42.07 — about $4.70 less per tank than the U.S. average.</p>
-  <p class="src">AAA, as of Dec 27, 2026 ($3.0053 × 14 gal). <a href="https://gasprices.aaa.com/?state=KS">gasprices.aaa.com</a></p>
+  <p>Regular unleaded on the Kansas side of the KC metro averages $2.9957 per gallon on Monday, down about a penny from $3.0053 yesterday and 5.5 cents below last week&#x27;s $3.0506. A 14-gallon fill-up runs $41.94 — about $4.75 less per tank than the U.S. average.</p>
+  <p class="src">AAA, as of Dec 28, 2026 ($2.9957 × 14 gal). <a href="https://gasprices.aaa.com/?state=KS">gasprices.aaa.com</a></p>
 </section>
 
 <section aria-labelledby="h-wotd">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H4zM20 5h-7"/><path d="M20 5v11.5h-4.5"/></svg></div>
-  <div><h2 id="h-wotd">Word of the Day</h2><div class="kicker">Merriam-Webster &middot; December 27, 2026</div></div></div>
+  <div><h2 id="h-wotd">Word of the Day</h2><div class="kicker">Merriam-Webster &middot; December 28, 2026</div></div></div>
   <div class="callout">
-    <h3>enhance <small style="font:13px var(--mono);color:var(--muted)">verb &middot; in-HANSS</small></h3>
-    <audio controls preload="none" src="https://rss.art19.com/episodes/ecc4e990-3ac1-4228-a88d-eacc1a11dace.mp3">Your browser does not support audio playback.</audio>
-    <p><b>What it means:</b> To <i>enhance</i> something is to increase or improve it.</p>
-    <p>// You can <i>enhance</i> the flavor of the dish by using fresh herbs.</p>
-    <p><b>In context:</b> &ldquo;This work is too hard to do alone. I find it more gratifying to share a goal, <i>enhance</i> an idea through discussion, hear someone stir in another room, get the benefit of another person&#x27;s experience, consider a point of view different from my own, walk down the hall to ask a human being a question instead of the internet&mdash;anything that casually arises, just because I can.&rdquo; &mdash; Samantha Paige Rosen, <i>Literary Hub</i>, 17 July 2026</p>
-    <p><b>Did you know?</b> When <i>enhance</i> was first used in English in the 14th century, it literally meant &ldquo;to raise,&rdquo; coming from Anglo-French <i>enhaucer</i> and tracing back to Latin <i>altus</i> (&ldquo;high&rdquo;). It soon expanded from physically lifting things to exalting rank or spirit and raising value or attractiveness.</p>
-    <img src="https://prod.cdn-mw.com/assets/mw/word-of-the-day/social/831329ec7e7bcf0eb40da10108dbfc20.jpg" alt="Merriam-Webster Word of the Day card for enhance, December 27, 2026" loading="lazy" style="border-radius:8px;max-width:100%;height:auto">
-    <p class="src">Source: <a href="https://www.merriam-webster.com/word-of-the-day/enhance-2026-12-27">Merriam-Webster Word of the Day</a>. Audio is today&#x27;s Merriam-Webster Word of the Day podcast episode.</p>
+    <h3>umbra <small style="font:13px var(--mono);color:var(--muted)">noun &middot; UM-bruh</small></h3>
+    <audio controls preload="none" src="https://rss.art19.com/episodes/c8b69cfa-537e-43f5-9714-ff47986e21f9.mp3">Your browser does not support audio playback.</audio>
+    <p><b>What it means:</b> <i>Umbra</i> is used to refer to a conical shadow that excludes light from a given source or more specifically, the conical part of the shadow of a celestial body excluding all light from the primary source. <i>Umbra</i> can also refer to a shaded area.</p>
+    <p>// During a solar eclipse observers located within the <i>umbra</i> experience a complete blocking of the sun by the moon.</p>
+    <p><b>In context:</b> &ldquo;A lunar eclipse occurs when the Earth&rsquo;s shadow, or <i>umbra</i>, falls upon the moon. When the <i>umbra</i> darkens the entire lunar orb, it creates a total lunar eclipse. But when there is a portion of the moon that remains outside Earth&rsquo;s umbra, it&rsquo;s called a partial lunar eclipse. This week&rsquo;s event will be a partial lunar eclipse, but it will be near-total, with Earth&rsquo;s shadow covering 96% of the moon.&rdquo; &mdash; Amen Galinato, <i>CNN</i>, 27 Aug. 2026</p>
+    <p><b>Did you know?</b> The Latin word <i>umbra</i> (&ldquo;shade, shadow&rdquo;) has given English a range of words in addition to <i>umbra</i> itself. An umbrella can provide us with shade from the sun. So can an umbrageous tree.</p>
+    <img src="https://prod.cdn-mw.com/assets/mw/word-of-the-day/social/1e80693ab84e0c07c9ed22abf71a9d7b.jpg" alt="Merriam-Webster Word of the Day card for umbra, December 28, 2026" loading="lazy" style="border-radius:8px;max-width:100%;height:auto">
+    <p class="src">Source: <a href="https://www.merriam-webster.com/word-of-the-day/umbra-2026-12-28">Merriam-Webster Word of the Day</a>. Audio is today&#x27;s Merriam-Webster Word of the Day podcast episode.</p>
   </div>
 </section>
+
 <section aria-labelledby="h-local">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
   <div><h2 id="h-local">Local Headlines</h2><div class="kicker">Kansas City, last day or so</div></div></div>
   <div class="news">
     <article>
-      <h3>Two dead after shooting in Kansas City apartment, police looking for suspects</h3>
-      <p>Kansas City police are investigating a double homicide after officers responded just after 7 p.m. Saturday to an apartment complex in the 6300 block of Manchester Avenue and found two men fatally shot. Investigators say gunfire broke out during an argument among a group inside the unit, and the suspect or suspects fled before police arrived.</p>
-      <p class="src">KSHB 41 · Dec 26 · <a href="https://www.kshb.com/news/local-news/two-dead-after-shooting-in-kansas-city-apartment-police-looking-for-suspects">Read story</a></p>
+      <h3>FAA investigating close call between private plane and Delta flight in Kansas City airspace</h3>
+      <p>The FAA is investigating after a private Cessna Citation CJ3 descended without air traffic control authorization around 12:20 p.m. Sunday and conflicted with Delta Air Lines Flight 2970 over Kansas City airspace. The Delta crew, flying from Minneapolis to Dallas with 106 customers aboard, received an onboard alert and responded; the flight landed in Dallas without incident.</p>
+      <p class="src">KSHB 41 · Dec 27 · <a href="https://www.kshb.com/news/local-news/faa-investigating-close-call-between-private-plane-and-delta-flight-in-kansas-city-airspace">Read story</a></p>
     </article>
     <article>
-      <h3>Holiday rush continues at Kansas City International Airport after Christmas</h3>
-      <p>Post-Christmas travelers kept KCI busy on Saturday, with back-to-back holiday weekends spreading passenger traffic across the week. Through January 3, Kansas City Aviation projects 6.3% more passengers and a 5.6% increase in scheduled seats compared with last year.</p>
-      <p class="src">FOX4 · Dec 26 · <a href="https://fox4kc.com/news/holiday-rush-continues-at-kansas-city-international-airport-after-christmas/">Read story</a></p>
+      <h3>Driver arrested, two injured after SUV crashes into Corner Cafe in Riverside</h3>
+      <p>Two people suffered minor injuries and a man in his 50s was taken into custody after an SUV crashed into Corner Cafe in Riverside, Missouri, around 8 p.m. Saturday. Police said the driver reversed out of a parking space, accelerated into the building, and registered over the legal limit on a breath test; no formal charges had been filed.</p>
+      <p class="src">FOX4 · Dec 27 · <a href="https://fox4kc.com/news/driver-arrested-two-injured-after-suv-crashes-into-corner-cafe-in-riverside/">Read story</a></p>
     </article>
     <article>
-      <h3>Are the Chiefs at a crossroads? Kansas City looks to bounce back against 49ers</h3>
-      <p>After dropping five of their last nine games — and failing to score a single fourth-quarter point in any of those losses — the Chiefs face San Francisco with growing questions about their offensive line and ability to finish close games. Kansas City&#x27;s defense ranks fourth in scoring and yards allowed, while the offense sits 12th in points.</p>
-      <p class="src">KCTV5 · Dec 26 · <a href="https://www.kctv5.com/2026/12/27/are-chiefs-crossroads-kansas-city-looks-bounce-back-against-49ers/">Read story</a></p>
+      <h3>Chiefs defense forces 3 turnovers in win over 49ers</h3>
+      <p>The Kansas City Chiefs forced three turnovers and held the San Francisco 49ers to nine points in a 20-9 win at Arrowhead, a needed result after losing three of their previous four games. Patrick Mahomes threw touchdown passes to Rashee Rice and Kenneth Walker, and Kansas City sacked Brock Purdy three times.</p>
+      <p class="src">KCTV5 · Dec 27 · <a href="https://www.kctv5.com/2026/12/28/chiefs-defense-forces-3-turnovers-win-over-49ers/">Read story</a></p>
     </article>
   </div>
 </section>
 
 <section aria-labelledby="h-nat">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M3 12h18L12 4z"/></svg></div>
-  <div><h2 id="h-nat">National Update</h2><div class="kicker">One week until the 120th Congress convenes · federal courts stay active</div></div></div>
+  <div><h2 id="h-nat">National Update</h2><div class="kicker">Pro forma Monday · six days until the 120th Congress convenes</div></div></div>
   <h3>From C-SPAN</h3>
   <ul class="plain">
-    <li><a href="https://www.c-span.org/program/us-house-of-representatives/rep-barry-moore-r-al-farewell-speech/689382">Rep. Barry Moore (R-AL) Farewell Speech</a></li>
-    <li><a href="https://www.c-span.org/program/washington-journal/open-forum-part-1/689363">Washington Journal: Open Forum, Part 1 (Dec 26, 2026)</a></li>
-    <li><a href="https://www.c-span.org/program/public-affairs-event/nasa-canadian-astronauts-conduct-spacewalk-to-repair-intl-space-station/689373">NASA &amp; Canadian Astronauts Conduct Spacewalk to Repair Int&#x27;l Space Station</a></li>
+    <li><a href="https://www.c-span.org/event/public-affairs-event/nasa-canadian-astronauts-conduct-second-spacewalk-to-remove-replace-space-station-cooling-system/450782">NASA &amp; Canadian Astronauts Conduct Second Spacewalk to Remove &amp; Replace Space Station Cooling System</a></li>
+    <li><a href="https://www.c-span.org/program/washington-journal/open-forum-part-1/689347">Washington Journal: Open Forum, Part 1 (Dec 27, 2026)</a></li>
+    <li><a href="https://www.c-span.org/program/washington-journal/open-forum-part-3/689349">Washington Journal: Open Forum, Part 3 (Dec 27, 2026)</a></li>
   </ul>
   <div class="callout">
-    <p><b>Congress:</b> The <b>119th Congress</b> is on holiday recess with no legislative business scheduled before the new year. The Senate will hold brief pro forma sessions Monday (Dec 28 at 1 p.m. ET), Thursday (Dec 31 at noon), and Sunday (Jan 3 at 11:45 a.m.) before adjourning <i>sine die</i>. The <b>120th Congress</b> officially convenes at 12:00 noon on Sunday, January 3, 2027.</p>
-    <p><b>Courts:</b> The U.S. Supreme Court is in holiday recess with its next oral arguments set for January 11, 2027 (two cases). On December 26, U.S. District Judge Ana Reyes rejected the Trump administration&#x27;s request to pause her ruling blocking the military from forcing transgender servicemembers to serve as their birth sex ahead of trial. Earlier in the week, U.S. District Judge Rodolfo Ruiz dismissed a Florida lawsuit seeking to halt President Trump&#x27;s planned Miami presidential library, finding challengers failed to show imminent harm.</p>
+    <p><b>Congress:</b> The 119th Congress is on holiday recess. The Senate holds a pro forma session today, Monday, December 28, at 1:00 p.m., with no business expected, then again Thursday, December 31, at noon, and Sunday, January 3, at 11:45 a.m., before adjourning sine die. The House was scheduled for another pro forma session Monday, December 28, at 10:30 a.m. The 120th Congress convenes at noon on Sunday, January 3, 2027.</p>
+    <p><b>Courts:</b> The U.S. Supreme Court has no session today; arguments resume Monday, January 11, 2027, with two cases, including Apple v. Epic Games. On Sunday, December 27, the U.S. Court of Appeals for the D.C. Circuit unanimously denied the Justice Department&#x27;s emergency request to suspend protections for transgender military plaintiffs in Talbott v. United States, leaving a lower-court directive in place as some of those troops were due back on duty.</p>
   </div>
-  <p class="src">Sources: <a href="https://www.c-span.org/">C-SPAN</a> (program URLs via search), <a href="https://www.dailypress.senate.gov/">U.S. Senate Daily Press</a>, <a href="https://www.supremecourtcasetracker.com/calendar">Supreme Court Case Tracker</a>, <a href="https://www.forbes.com/sites/zacharyfolk/2026/12/26/judge-blocks-trumps-effort-to-pause-ruling-against-transgender-troop-ban/">Forbes</a>, and <a href="https://www.reuters.com/legal/government/us-judge-dismisses-lawsuit-block-trumps-presidential-library-florida-2026-12-24/">Reuters</a>.</p>
+  <p class="src">Sources: <a href="https://www.c-span.org/">C-SPAN</a> (program URLs via search; c-span.org returned 403 to direct fetch), <a href="https://www.dailypress.senate.gov/">U.S. Senate Daily Press</a>, <a href="https://www.supremecourtcasetracker.com/calendar">Supreme Court Case Tracker</a>, and <a href="https://www.advocate.com/politics/national/trans-troops-return-duty">The Advocate</a>.</p>
 </section>
 
 <section aria-labelledby="h-bb">
@@ -311,81 +538,81 @@ footer{font:12px/1.5 var(--mono);color:var(--muted);text-align:center}
     <li><span class="rk">9</span><span class="song"><b>The Christmas Song (Merry Christmas To You)</b><span>Nat &quot;King&quot; Cole</span></span><span class="mv eq" title="Steady at #9">—</span></li>
     <li><span class="rk">10</span><span class="song"><b>Feliz Navidad</b><span>Jose Feliciano</span></span><span class="mv eq" title="Steady at #10">—</span></li>
   </ol>
-  <p class="src">Source: <a href="https://www.billboard.com/charts/hot-100/">Billboard Hot 100</a> (Week of Dec 26, 2026). All 10 spots are holiday classics, with Mariah Carey holding her 25th cumulative week at #1.</p>
+  <p class="src">Source: <a href="https://www.billboard.com/charts/hot-100/">Billboard Hot 100</a> (Week of Dec 26, 2026). Mariah Carey remains at #1, with holiday songs holding the entire Top 10.</p>
 </section>
 
 <section aria-labelledby="h-stars">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
   <div><h2 id="h-stars">Horoscope Clashes &amp; Symmetries</h2><div class="kicker">Relationship forecast for the whole crew</div></div></div>
   <div class="signs">
-    <div class="sign"><span class="who">Jerrod · Taurus</span><p>Taurus brings magnetic friction today, Jerrod — keep talking with confidence and don&#x27;t let long odds slow you down, because persistence can turn a spark into the date of your dreams.</p></div>
-    <div class="sign"><span class="who">Crystal · Virgo</span><p>Virgo favors warm, easygoing socializing today, Crystal — shared hobbies, cooperative projects, and relaxed group hangs beat loud nights out for genuine connection.</p></div>
-    <div class="sign"><span class="who">Jacob &amp; Josette · Aquarius</span><p>Aquarius makes today ideal for deepening bonds on a friendly, intellectual wavelength — Jacob and Josette (plus Terry) win hearts through lively, thoughtful conversation before anything else.</p></div>
-    <div class="sign"><span class="who">Joshua · Aries</span><p>Aries puts Joshua squarely in the limelight today, drawing people in with both sharp energy and an inquiring, philosophical mind that invites deep conversation.</p></div>
-    <div class="sign"><span class="who">Jayden · Gemini</span><p>Gemini has Jayden weighing 101 reasons to pass against one bold, unconventional reason to dive in — being the oddball gets attention, so make sure it&#x27;s the kind worth having.</p></div>
-    <div class="sign"><span class="who">Jackson · Sagittarius</span><p>Sagittarius shifts the spotlight to brainpower today, Jackson (and Ed) — skip fussing over outfits and bring your sharpest curiosity and best conversation topics instead.</p></div>
-    <div class="sign"><span class="who">Julianna · Libra</span><p>Libra opens up a breezy, uplifting day for Julianna (and Kelly) — step away from the grind, reconnect with friends, or take a quick change of scenery rather than staying cooped up.</p></div>
-    <div class="sign"><span class="who">Stephanie · Leo</span><p>Leo lights up Stephanie&#x27;s social side today, especially in wide-ranging discussions and bookish exchanges where sharp wit and shared brainpower steal the show.</p></div>
-    <div class="sign"><span class="who">Blaze · Capricorn</span><p>Capricorn keeps Blaze&#x27;s love life calm, practical, and happily platonic today — he&#x27;s content to trade quiet, loyal companionship for sensible conversation (and a sensible biscuit).</p></div>
+    <div class="sign"><span class="who">Jerrod · Taurus</span><p>Taurus gives Jerrod an extra boost of confidence today and puts him in a flirtatious mood — polish the conversation a bit, and the people he is genuinely at ease with will notice.</p></div>
+    <div class="sign"><span class="who">Crystal · Virgo</span><p>Virgo has Crystal hoping for a small miracle, and someone who seems to fit perfectly may breeze in — but this could be a honey trap, so be careful.</p></div>
+    <div class="sign"><span class="who">Jacob &amp; Josette · Aquarius</span><p>Aquarius sets a good atmosphere for Jacob and Josette (plus Terry), as long as they stay realistic; the same energy can turn a tangent into a wonderful romantic evening.</p></div>
+    <div class="sign"><span class="who">Joshua · Aries</span><p>Aries puts Joshua where he likes to be, with the last word and superior knowledge — and that is exactly where someone special may challenge him to the deep conversations he loves.</p></div>
+    <div class="sign"><span class="who">Jayden · Gemini</span><p>Gemini keeps Jayden&#x27;s romance more spiritual and platonic today, with wonderful contacts possible even online, because knowing another person&#x27;s inner world is the fascination.</p></div>
+    <div class="sign"><span class="who">Jackson · Sagittarius</span><p>Sagittarius tells Jackson (and Ed) to dress sharp and turn heads, but not to fool themselves: the person who seems fabulous today may not turn out as expected.</p></div>
+    <div class="sign"><span class="who">Julianna · Libra</span><p>Libra makes someone&#x27;s words sound like a tantalizing proposition for Julianna (and Kelly) — tempting enough to swallow hook, line, and sinker, even if another day would flag it.</p></div>
+    <div class="sign"><span class="who">Stephanie · Leo</span><p>Leo keeps Stephanie lighthearted and social today, happy to share her personality and flirt with anyone who has a unique story, without getting over-passionate about one person.</p></div>
+    <div class="sign"><span class="who">Blaze · Capricorn</span><p>Capricorn lets fantasy play a big part in Blaze&#x27;s love life today, which is fine for a dog with a vivid imagination, as long as he keeps at least one paw on the ground and knows a belly rub from a daydream.</p></div>
   </div>
   <div class="callout">
-    <p><b>Clash to watch:</b> Jerrod&#x27;s bold, friction-charged Taurus pursuit pushes hard for romantic fireworks today, while Crystal (Virgo) and Blaze (Capricorn) prefer calm, practical, low-key company — and Jayden (Gemini) is busy debating 101 reasons to say no.</p>
-    <p><b>Symmetry:</b> Stephanie (Leo), Jackson and Ed (Sagittarius), and Jacob, Josette, and Terry (Aquarius) are all on the exact same intellectual wavelength today, turning curiosity and lively conversation into their strongest relationship magnet.</p>
-    <p><b>Also in the stars:</b> Blaze the Capricorn is the household&#x27;s grounded elder statesman today: zero drama, strictly platonic vibes, and happy to sit through everyone&#x27;s deep philosophical talks as long as someone keeps the treats practical.</p>
-    <p class="closing">Enjoy the crisp Sunday sunshine, lean into good conversation, and carry that easy warmth into the final days of 2026.</p>
+    <p><b>Clash to watch:</b> Jerrod&#x27;s confident, flirtatious Taurus mood wants to lean in today, while Crystal (Virgo) is warned a perfect-seeming arrival could be a honey trap and Blaze (Capricorn) is told to keep one paw on the ground.</p>
+    <p><b>Symmetry:</b> Crystal (Virgo), Julianna and Kelly (Libra), and Jackson and Ed (Sagittarius) are all on a cautionary wavelength today: the miracle, the tantalizing words, or the fabulous stranger may not be what they seem.</p>
+    <p><b>Also in the stars:</b> Blaze the Capricorn is the household realist today — happy to enjoy the fantasy, but keeping one paw planted while everyone else decides whether the sparkle is real.</p>
+    <p class="closing">Take the confidence Monday offers, keep a little caution close, and carry an easy warmth through the last days of 2026.</p>
   </div>
-  <p class="src">Source: <a href="https://www.horoscope.com/us/horoscopes/love/horoscope-love-daily-today.aspx">Horoscope.com</a> Daily Love Horoscopes for December 27, 2026 (all 9 roster signs retrieved live).</p>
+  <p class="src">Source: <a href="https://www.horoscope.com/us/horoscopes/love/horoscope-love-daily-today.aspx">Horoscope.com</a> Daily Love Horoscopes for December 28, 2026 (all 9 roster signs retrieved live).</p>
 </section>
 
 <section aria-labelledby="h-log" class="logbox">
   <div class="sh"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></div>
   <div><h2 id="h-log">System Log</h2><div class="kicker">Run audit · overall health GREEN, 13/13 tasks complete</div></div></div>
   <button class="toggle" id="logToggle" type="button" aria-expanded="false" aria-controls="logBody">Show System Log</button>
-  <pre class="log" id="logBody" hidden>=== KC DAILY NEWS BRIEFING — SYSLOG 2026-12-27 — run started 2026-12-27T10:31:03Z (tz America/Chicago) ===
+  <pre class="log" id="logBody" hidden>=== KC DAILY NEWS BRIEFING — SYSLOG 2026-12-28 — run started 2026-12-28T10:25:20Z (tz America/Chicago) ===
 
 [TASK 01 — DATE HEADER]
 status: OK
 source: system clock
-current_date: 2026-12-27
-run_started_utc: 2026-12-27T10:31:03Z
-local_time: 2026-12-27 04:31 CST
-date_long: Sunday, December 27, 2026
-utc_time: 10:31
-julian_day: 2461401.94
-day_of_year: 361/365
-roman_date: XXVII · XII · MMXXVI
+current_date: 2026-12-28
+run_started_utc: 2026-12-28T10:25:20Z
+local_time: 2026-12-28 04:25 CST
+date_long: Monday, December 28, 2026
+utc_time: 10:25
+julian_day: 2461402.93
+day_of_year: 362/365
+roman_date: XXVIII · XII · MMXXVI
 state_file: ./state/run-state.json written
 
 [TASK 02 — FAMILY FUN]
 status: OK
-method: script arithmetic (no web) against current_date 2026-12-27
+method: script arithmetic (no web) against current_date 2026-12-28
 anchor_check_2026-07-10_Jerrod: 45.20% / 13,207 d / 1,886 w / 433 mo -&gt; PASS
-JERROD: pct=45.78 days=13,377 weeks=1,911 months=439
-JACOB: pct=41.11 days=12,011 weeks=1,715 months=394
-JOSHUA: pct=27.16 days=7,937 weeks=1,133 months=260
-CRYSTAL: pct=46.60 days=13,617 weeks=1,945 months=447
-KELLY: pct=39.07 days=11,417 weeks=1,631 months=375
-JAYDEN: pct=14.40 days=4,209 weeks=601 months=138
-JACKSON: pct=3.82 days=1,115 weeks=159 months=36
-JULIANNA: pct=1.54 days=450 weeks=64 months=14
-JOSETTE: pct=1.16 days=338 weeks=48 months=11
-ED: pct=72.58 days=21,208 weeks=3,029 months=696
-TERRY: pct=83.66 days=24,445 weeks=3,492 months=803
-STEPHANIE: pct=71.73 days=20,959 weeks=2,994 months=688
-BLAZE: pct=78.79 days=23,023 weeks=3,283 months=756
-note: Blaze x7 multiplier applied to days, weeks, months, and % lived (human-scale days=3,289, weeks=469, months=108)
+JERROD: pct=45.78 days=13,378 weeks=1,911 months=439
+JACOB: pct=41.11 days=12,012 weeks=1,716 months=394
+JOSHUA: pct=27.17 days=7,938 weeks=1,134 months=260
+CRYSTAL: pct=46.61 days=13,618 weeks=1,945 months=447
+KELLY: pct=39.08 days=11,418 weeks=1,631 months=375
+JAYDEN: pct=14.41 days=4,210 weeks=601 months=138
+JACKSON: pct=3.82 days=1,116 weeks=159 months=36
+JULIANNA: pct=1.54 days=451 weeks=64 months=14
+JOSETTE: pct=1.16 days=339 weeks=48 months=11
+ED: pct=72.58 days=21,209 weeks=3,029 months=696
+TERRY: pct=83.66 days=24,446 weeks=3,492 months=803
+STEPHANIE: pct=71.73 days=20,960 weeks=2,994 months=688
+BLAZE: pct=78.82 days=23,030 weeks=3,290 months=756
+note: Blaze x7 multiplier applied to days, weeks, months, and % lived (human-scale days=3,290, weeks=470, months=108)
 note: spec roster includes Kelly, Ed, Terry; computed and logged, while template has slots for 10 members (Jerrod, Jacob, Joshua, Crystal, Jayden, Jackson, Julianna, Josette, Stephanie, Blaze)
 
 [TASK 02b — KEYSTONE]
 status: OK
-method: script arithmetic vs current_date 2026-12-27
-birthdays_next_30d: Josette 2027-01-23 in 27d (turns 1); Terry 2027-01-23 in 27d (turns 67)
-home_5yr_2027-03-03_days: 66
-wedding_2027-03-05_days: 68
+method: script arithmetic vs current_date 2026-12-28
+birthdays_next_30d: Josette 2027-01-23 in 26d (turns 1); Terry 2027-01-23 in 26d (turns 67)
+home_5yr_2027-03-03_days: 65
+wedding_2027-03-05_days: 67
 
 [TASK 02c — FANTASY FOOTBALL]
 status: OK
-source: lm-api-reads.fantasy.espn.com league 661620427 season 2026 (public, HTTP 200), views mTeam+mStandings+mMatchupScore+mSettings; league &#x27;The Tailgate Tiffs&#x27;; scoringPeriodId 16; standingsUpdateDate 2026-12-27T08:43:09.852Z
+source: lm-api-reads.fantasy.espn.com league 661620427 season 2026 (public, HTTP 200), views mTeam+mStandings+mMatchupScore+mSettings; league 'The Tailgate Tiffs'; scoringPeriodId 16; standingsUpdateDate 2026-12-28T08:23:58.903Z
 seed 1: End Zone Party II 9-3 PF 1611.9 PA 1230.0 streak W4
 seed 2: LOS VATOS 9-3 PF 1603.7 PA 1281.0 streak L1
 seed 3: Sunday Sass Kiss My 8-4 PF 1468.3 PA 1383.3 streak L1
@@ -399,72 +626,73 @@ note: section inserted after Keystone Countdown
 
 [TASK 03a — ON THIS DAY]
 status: OK
-source: Wikimedia On This Day API (en/onthisday/selected/12/27, HTTP 200)
-event: December 27, 1932 — Radio City Music Hall opened in New York City with the world&#x27;s largest auditorium at the time
-url: https://en.wikipedia.org/wiki/Radio_City_Music_Hall
+source: Wikimedia On This Day API (en/onthisday/events/12/28, HTTP 200)
+event: December 28, 1973 — President Richard Nixon signed the Endangered Species Act into law
+url: https://en.wikipedia.org/wiki/Endangered_Species_Act_of_1973
 
 [TASK 03b — HERO QUOTES]
 status: OK
-method: crypto.getRandomValues unbiased draw of 2 distinct people from 24-person spec list
-draw: Rick Sanchez, Captain Jack Sparrow
-quote_1: Rick Sanchez — &quot;A Rickle in Time&quot; (Rick and Morty, season 2 episode 1, 2015) via Wikiquote https://en.wikiquote.org/wiki/Rick_and_Morty_(season_2)
+method: secrets.randbelow unbiased draw of 2 distinct people from 24-person spec list
+draw: Donald Trump, Captain Jack Sparrow
+quote_1: Donald Trump — Trump: The Art of the Deal (1987) via Wikiquote https://en.wikiquote.org/wiki/Donald_Trump
 quote_2: Captain Jack Sparrow — Pirates of the Caribbean: The Curse of the Black Pearl (2003) via Wikiquote https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl
+note: no lyrics
 
 [TASK 04 — WEATHER 66106]
 status: OK
-sources: api.weather.gov/gridpoints/EAX/40,50/forecast (generated 2026-12-27T10:31:25Z, updated 2026-12-27T07:26:30Z), KMKC obs 2026-12-27T09:05:00Z, gridpoints minTemperature, active alerts (all HTTP 200)
-current: 34F, Clear, wind NW 3 mph, wind chill 31F, humidity 80%
-today: High 48F, Tonight Low 34F, Precip 0%, Sunny
+sources: api.weather.gov/gridpoints/EAX/40,50/forecast (generated 2026-12-28T10:25:40Z, updated 2026-12-28T09:01:37Z), KMKC obs 2026-12-28T09:54:00Z, gridpoints minTemperature, active alerts (all HTTP 200)
+current: 35F, Clear, wind E 5 mph, wind chill 31F, humidity 64%
+today: High 44F, Tonight Low 28F, Precip 31%, Chance Light Rain
 alerts: 0 active alerts (class=none)
-7day: SUN 48/34 0% | MON 47/28 1% | TUE 48/34 0% | WED 51/34 1% | THU 53/38 0% | FRI 56/45 6% | SAT 60/48 25%
-note: Sat Jan 2 night low 48F from NWS gridpoints minTemperature (forecast periods end at Saturday daytime)
+7day: MON 44/28 31% | TUE 47/31 0% | WED 51/36 0% | THU 54/36 0% | FRI 53/38 0% | SAT 57/46 15% | SUN 54/41 83%
+note: Sun Jan 3 night low 41F from NWS gridpoints minTemperature (forecast periods end at Sunday daytime)
 
 [TASK 05a — GAS PRICES 66106]
 status: OK
-source: AAA Fuel Prices (gasprices.aaa.com/?state=KS and national page, HTTP 200), price as of 12/27/26
-kc_ks_regular: $3.0053 (display $3.01)
-kc_ks_prior_week: $3.0632 (display $3.06); yesterday: $3.0151
-trend: down, delta -$0.06 (-5.8 cents) vs last week
-fill_14_gal: $42.07
-kansas_avg: $2.9314 (display $2.93)
-us_avg: $3.3413 (display $3.34)
-kc_ks_year_ago: $2.5266
+source: AAA Fuel Prices (gasprices.aaa.com/?state=KS, HTTP 200), price as of 12/28/26
+kc_ks_regular: $2.9957 (display $3.00)
+kc_ks_prior_week: $3.0506 (display $3.05); yesterday: $3.0053
+trend: down, delta -$0.05 (-5.5 cents) vs last week
+fill_14_gal: $41.94
+kansas_avg: $2.9304 (display $2.93)
+us_avg: $3.3348 (display $3.33)
+kc_ks_year_ago: $2.5264
 
 [TASK 05b — WORD OF THE DAY]
 status: OK
-source: Merriam-Webster WOTD RSS (merriam-webster.com/wotd/feed/rss2, HTTP 200) + WOTD page via webFetch
-word: enhance (verb, in-HANSS)
-audio: https://rss.art19.com/episodes/ecc4e990-3ac1-4228-a88d-eacc1a11dace.mp3
-image: https://prod.cdn-mw.com/assets/mw/word-of-the-day/social/831329ec7e7bcf0eb40da10108dbfc20.jpg
+source: Merriam-Webster WOTD RSS (merriam-webster.com/wotd/feed/rss2, HTTP 200) + WOTD page via webFetch (direct page HTTP 403)
+word: umbra (noun, UM-bruh)
+audio: https://rss.art19.com/episodes/c8b69cfa-537e-43f5-9714-ff47986e21f9.mp3
+image: https://prod.cdn-mw.com/assets/mw/word-of-the-day/social/1e80693ab84e0c07c9ed22abf71a9d7b.jpg
 placement: inserted immediately before Local Headlines (h-local)
 
 [TASK 06 — LOCAL HEADLINES]
 status: OK
-sources: KSHB 41 RSS + article (HTTP 200), FOX4 RSS (HTTP 200) + article (webFetch; direct HTTP returned 403), KCTV5 RSS + article (HTTP 200). KCUR RSS had no articles newer than Dec 24. All 3 stories within past ~24h from 3 distinct approved outlets.
-story_1: [KSHB 41] Two dead after shooting in Kansas City apartment, police looking for suspects (2026-12-26) https://www.kshb.com/news/local-news/two-dead-after-shooting-in-kansas-city-apartment-police-looking-for-suspects
-story_2: [FOX4] Holiday rush continues at Kansas City International Airport after Christmas (2026-12-26) https://fox4kc.com/news/holiday-rush-continues-at-kansas-city-international-airport-after-christmas/
-story_3: [KCTV5] Are the Chiefs at a crossroads? Kansas City looks to bounce back against 49ers (2026-12-26) https://www.kctv5.com/2026/12/27/are-chiefs-crossroads-kansas-city-looks-bounce-back-against-49ers/
+sources: KSHB 41 RSS + article via webFetch, FOX4 RSS + article via webFetch, KCTV5 RSS + article via webFetch. KCUR RSS had no articles newer than Dec 23. Kansas City Star feed timed out; bizjournals.com/kansascity returned HTTP 403. All 3 chosen stories are from approved outlets and within past ~24h.
+story_1: [KSHB 41] FAA investigating close call between private plane and Delta flight in Kansas City airspace (2026-12-27) https://www.kshb.com/news/local-news/faa-investigating-close-call-between-private-plane-and-delta-flight-in-kansas-city-airspace
+story_2: [FOX4] Driver arrested, two injured after SUV crashes into Corner Cafe in Riverside (2026-12-27) https://fox4kc.com/news/driver-arrested-two-injured-after-suv-crashes-into-corner-cafe-in-riverside/
+story_3: [KCTV5] Chiefs defense forces 3 turnovers in win over 49ers (2026-12-27) https://www.kctv5.com/2026/12/28/chiefs-defense-forces-3-turnovers-win-over-49ers/
 
 [TASK 07 — NATIONAL UPDATE]
 status: OK
-sources: C-SPAN program URLs via web search, U.S. Senate Daily Press (dailypress.senate.gov, HTTP 200), Bloomberg Government / Congress calendar search, Supreme Court Case Tracker, Forbes (Dec 26, 2026), Reuters (Dec 24, 2026)
-cspan_1: Rep. Barry Moore (R-AL) Farewell Speech (https://www.c-span.org/program/us-house-of-representatives/rep-barry-moore-r-al-farewell-speech/689382)
-cspan_2: Open Forum, Part 1 — Washington Journal, Dec 26, 2026 (https://www.c-span.org/program/washington-journal/open-forum-part-1/689363)
-cspan_3: NASA &amp; Canadian Astronauts Conduct Spacewalk to Repair Int&#x27;l Space Station (https://www.c-span.org/program/public-affairs-event/nasa-canadian-astronauts-conduct-spacewalk-to-repair-intl-space-station/689373)
-congress: 119th Congress on holiday recess; Senate pro forma sessions Dec 28 (1 p.m.), Dec 31 (12 p.m.), Jan 3 (11:45 a.m. ET) before adjourning sine die and convening 120th Congress noon Sunday Jan 3, 2027
-courts: SCOTUS in recess, next arguments Jan 11, 2027 (2 cases); U.S. District Judge Ana Reyes rejected Trump administration bid to pause ruling protecting transgender servicemembers ahead of trial (Dec 26); Judge Rodolfo Ruiz dismissed Florida suit against planned Trump Miami presidential library (Dec 23-24)
+sources: C-SPAN program URLs via web search (c-span.org direct HTTP/webFetch 403), U.S. Senate Daily Press (dailypress.senate.gov, webFetch), House Daily Press post via search (Dec 24), Supreme Court Case Tracker / Cornell LII calendar via search, The Advocate (Dec 27, 2026)
+cspan_1: NASA &amp; Canadian Astronauts Conduct Second Spacewalk to Remove &amp; Replace Space Station Cooling System (https://www.c-span.org/event/public-affairs-event/nasa-canadian-astronauts-conduct-second-spacewalk-to-remove-replace-space-station-cooling-system/450782)
+cspan_2: Open Forum, Part 1 — Washington Journal, Dec 27, 2026 (https://www.c-span.org/program/washington-journal/open-forum-part-1/689347)
+cspan_3: Open Forum, Part 3 — Washington Journal, Dec 27, 2026 (https://www.c-span.org/program/washington-journal/open-forum-part-3/689349)
+congress: 119th Congress holiday recess; Senate pro forma Monday Dec 28 1:00 p.m., Thursday Dec 31 noon, Sunday Jan 3 11:45 a.m., then sine die; 120th Congress convenes noon Sunday Jan 3, 2027. House next pro forma Monday Dec 28 10:30 a.m. per House Daily Press Dec 24.
+courts: SCOTUS no session Dec 28; arguments resume Monday Jan 11, 2027 (Montoya Palacios v. Liggins; Apple v. Epic Games). D.C. Circuit on Sunday Dec 27 unanimously denied DOJ emergency stay in Talbott v. United States, leaving protections for transgender military plaintiffs in place.
 
 [TASK 08 — BILLBOARD TOP 10]
 status: OK
-source: billboard.com/charts/hot-100/ via webFetch (direct httpFetch truncated at 512 KB cap)
+source: billboard.com/charts/hot-100/ via webFetch (direct httpFetch truncated)
 chart_week: Week of December 26, 2026 (current chart; next chart drops Tuesday, Dec 29)
-entries: #1 All I Want For Christmas Is You - Mariah Carey (LW 1) | #2 Jingle Bell Rock - Bobby Helms (LW 3) | #3 Last Christmas - Wham! (LW 2) | #4 Rockin&#x27; Around The Christmas Tree - Brenda Lee (LW 4) | #5 Santa Tell Me - Ariana Grande (LW 6) | #6 It&#x27;s The Most Wonderful Time Of The Year - Andy Williams (LW 5) | #7 Underneath The Tree - Kelly Clarkson (LW 7) | #8 Sleigh Ride - The Ronettes (LW 8) | #9 The Christmas Song (Merry Christmas To You) - Nat &quot;King&quot; Cole (LW 9) | #10 Feliz Navidad - Jose Feliciano (LW 10)
+entries: #1 All I Want For Christmas Is You - Mariah Carey (LW 1) | #2 Jingle Bell Rock - Bobby Helms (LW 3) | #3 Last Christmas - Wham! (LW 2) | #4 Rockin' Around The Christmas Tree - Brenda Lee (LW 4) | #5 Santa Tell Me - Ariana Grande (LW 6) | #6 It's The Most Wonderful Time Of The Year - Andy Williams (LW 5) | #7 Underneath The Tree - Kelly Clarkson (LW 7) | #8 Sleigh Ride - The Ronettes (LW 8) | #9 The Christmas Song (Merry Christmas To You) - Nat "King" Cole (LW 9) | #10 Feliz Navidad - Jose Feliciano (LW 10)
 
 [TASK 09 — HOROSCOPES]
 status: OK
-source: horoscope.com daily love horoscopes for Dec 27, 2026 (all 9 roster signs fetched HTTP 200)
+source: horoscope.com daily love horoscopes for Dec 28, 2026 (all 9 roster signs fetched via webFetch)
 signs_covered: Aries (Joshua), Taurus (Jerrod), Gemini (Jayden), Leo (Stephanie), Virgo (Crystal), Libra (Julianna/Kelly), Sagittarius (Jackson/Ed), Capricorn (Blaze), Aquarius (Jacob/Josette/Terry)
-clashes_symmetries: Clash = Jerrod (Taurus, bold friction-driven romantic pursuit) vs Blaze (Capricorn, calm platonic practicality) and Crystal (Virgo, low-key shared-interest socializing); Symmetry = Stephanie (Leo), Jackson/Ed (Sagittarius), and Jacob/Josette/Terry (Aquarius) all draw sparks from intellect and lively conversation today
+clashes_symmetries: Clash = Jerrod (Taurus, extra confidence and flirtation) vs Crystal (Virgo, honey-trap caution) and Blaze (Capricorn, keep one foot on the ground); Symmetry = Crystal (Virgo), Julianna/Kelly (Libra), and Jackson/Ed (Sagittarius) all warned that a too-perfect arrival or tantalizing words may not be what they seem
 
 [TASK 10 — RUN AUDIT]
 status: OK
@@ -472,24 +700,24 @@ tasks_completed: 13/13
 missing_stages: none
 overall_health: GREEN
 notes:
-- Sunday, December 27, 2026 run completed in strict task sequence with live retrieved data and zero invented values.
+- Monday, December 28, 2026 run completed in strict task sequence with live retrieved data and zero invented values.
 - Task 02a: 2026-07-10 Jerrod anchor verified exact (45.20% / 13,207 d / 1,886 w / 433 mo). Blaze x7 applied across days, weeks, months, and % lived. Kelly, Ed, and Terry computed and logged; template holds 10 Family Fun rows and 9 horoscope cards.
-- Task 02c: Real ESPN Fantasy API data retrieved (HTTP 200, standingsUpdateDate 2026-12-27T08:43:09.852Z); section inserted after Keystone Countdown.
-- Task 03b: Unbiased random draw selected Rick Sanchez (Wikiquote, season 2 ep 1) and Captain Jack Sparrow (Wikiquote, Curse of the Black Pearl). No lyrics.
-- Task 04: All 7 days populated from NWS api.weather.gov (Sat Jan 2 night low 48F from NWS gridpoints minTemperature); 0 active alerts.
-- Task 05a: AAA KS regular KC (KS only) $3.0053/gal as of 12/27/26, down 5.8 cents vs week ago ($3.0632) and down 1 cent vs yesterday ($3.0151).
-- Task 05b: Merriam-Webster WOTD (enhance) retrieved from WOTD RSS + webFetch; section inserted immediately before Local Headlines (h-local).
-- Task 06: Three distinct approved KC outlets (KSHB 41, FOX4, KCTV5), all published within past ~24h. FOX4 article retrieved via webFetch after direct HTTP returned 403; KCUR RSS had no items newer than Dec 24.
-- Task 07: C-SPAN program headlines and exact URLs retrieved via web search; Senate schedule directly from dailypress.senate.gov (HTTP 200); courts from Supreme Court Case Tracker, Forbes (Dec 26), and Reuters (Dec 24).
-- Task 08: Billboard Hot 100 Week of December 26, 2026 retrieved via webFetch (direct httpFetch hit 512 KB cap); next chart drops Tuesday, Dec 29.
-- Task 09: All 9 roster signs retrieved live HTTP 200 from horoscope.com for Dec 27, 2026.
+- Task 02c: Real ESPN Fantasy API data retrieved (HTTP 200, standingsUpdateDate 2026-12-28T08:23:58.903Z); section inserted after Keystone Countdown.
+- Task 03b: Unbiased random draw selected Donald Trump (Wikiquote, The Art of the Deal, 1987) and Captain Jack Sparrow (Wikiquote, Curse of the Black Pearl, 2003). No lyrics.
+- Task 04: All 7 days populated from NWS api.weather.gov (Sun Jan 3 night low 41F from NWS gridpoints minTemperature); 0 active alerts.
+- Task 05a: AAA KS regular KC (KS only) $2.9957/gal as of 12/28/26, down 5.5 cents vs week ago ($3.0506) and down about 1 cent vs yesterday ($3.0053).
+- Task 05b: Merriam-Webster WOTD (umbra) retrieved from WOTD RSS + webFetch; section inserted immediately before Local Headlines (h-local).
+- Task 06: Three distinct approved KC outlets (KSHB 41, FOX4, KCTV5), all published within past ~24h. KC Star RSS timed out and bizjournals returned 403; KCUR RSS had no items newer than Dec 23.
+- Task 07: C-SPAN program headlines and URLs retrieved via web search after c-span.org returned 403; Senate schedule from dailypress.senate.gov; courts from Supreme Court Case Tracker/Cornell and The Advocate (Dec 27).
+- Task 08: Billboard Hot 100 Week of December 26, 2026 retrieved via webFetch; next chart drops Tuesday, Dec 29.
+- Task 09: All 9 roster signs retrieved for Dec 28, 2026 from horoscope.com daily love horoscopes.
 improvement_suggestions:
 - Add canonical template slots for Fantasy Football (02c), Word of the Day (05b), and roster members Kelly, Ed, and Terry.
-finished_utc: 2026-12-27T10:34:59Z
+finished_utc: 2026-12-28T10:29:06Z
 </pre>
 </section>
 
-<footer>▰▰▰ [ FL0B0T | 📅 ] ▰▰▰ · 2026-12-27</footer>
+<footer>▰▰▰ [ FL0B0T | 📅 ] ▰▰▰ · 2026-12-28</footer>
 </div>
 <script>
 (function(){var b=document.getElementById('logToggle'),l=document.getElementById('logBody');
